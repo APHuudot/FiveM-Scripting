@@ -8,6 +8,25 @@ local function debug(msg)
     end
 end
 
+local function getJobName(src)
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer or not xPlayer.job then
+        return nil
+    end
+    return xPlayer.job.name
+end
+
+local function isViranomainen(src)
+    return IsViranomaisJob(getJobName(src))
+end
+
+local function setDuty(src, state)
+    dutyState[src] = state == true
+    debug(('Player %s duty=%s'):format(src, tostring(dutyState[src])))
+    TriggerClientEvent('pl_viranomais_core:dutyChanged', src, dutyState[src])
+    return dutyState[src]
+end
+
 RegisterNetEvent('esx:playerLoaded', function(playerId, xPlayer)
     dutyState[playerId] = false
     debug(('Player %s loaded, duty=false'):format(playerId))
@@ -33,12 +52,49 @@ RegisterCommand('duty', function(source)
         return
     end
 
-    dutyState[source] = not dutyState[source]
-    debug(('Player %s duty=%s'):format(source, tostring(dutyState[source])))
+    setDuty(source, not dutyState[source])
+end)
 
-    TriggerClientEvent('pl_viranomais_core:dutyChanged', source, dutyState[source])
+RegisterNetEvent('pl_viranomais_core:toggleDuty', function()
+    local src = source
+    if not isViranomainen(src) then
+        TriggerClientEvent('chat:addMessage', src, {
+            args = { 'VIRANOMAIS', 'Et ole viranomainen.' }
+        })
+        return
+    end
+
+    setDuty(src, not dutyState[src])
+end)
+
+RegisterNetEvent('pl_viranomais_core:setDuty', function(state)
+    local src = source
+    if not isViranomainen(src) then
+        TriggerClientEvent('chat:addMessage', src, {
+            args = { 'VIRANOMAIS', 'Et ole viranomainen.' }
+        })
+        return
+    end
+
+    setDuty(src, state == true)
 end)
 
 exports('GetDutyState', function(source)
     return dutyState[source] == true
+end)
+
+exports('IsOnDuty', function(source)
+    return dutyState[source] == true
+end)
+
+exports('IsViranomainen', function(source)
+    return isViranomainen(source)
+end)
+
+exports('ToggleDuty', function(source)
+    return setDuty(source, not dutyState[source])
+end)
+
+exports('SetDuty', function(source, state)
+    return setDuty(source, state)
 end)
