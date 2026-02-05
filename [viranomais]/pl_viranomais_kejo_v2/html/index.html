@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEJO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">KEJO</span>
+        <div>
+          <h1>Kenttäjohto ja hallinta</h1>
+          <p id="unitMeta">Yksikkö</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="dutyToggle" class="btn btn-primary">Työvuoro</button>
+        <button id="closeBtn" class="btn btn-ghost">Sulje</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel">
+        <h2>Yksikkö</h2>
+        <div class="card">
+          <p><strong>Nimi:</strong> <span id="playerName">-</span></p>
+          <p><strong>Rooli:</strong> <span id="jobLabel">-</span></p>
+          <p><strong>Työvuoro:</strong> <span id="dutyState">-</span></p>
+        </div>
+
+        <div class="card">
+          <label for="maakunta">Maakunta</label>
+          <select id="maakunta"></select>
+          <small class="muted">Tehtävät jaetaan maakunnan perusteella.</small>
+        </div>
+
+        <div class="card">
+          <h3>Tilannekuva</h3>
+          <ul class="status-list">
+            <li><span class="dot open"></span> Avoin</li>
+            <li><span class="dot claimed"></span> Varattu</li>
+            <li><span class="dot completed"></span> Valmis</li>
+            <li><span class="dot cancelled"></span> Peruttu</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content">
+        <h2>Tehtävät</h2>
+        <div id="taskList" class="task-list"></div>
+      </main>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
